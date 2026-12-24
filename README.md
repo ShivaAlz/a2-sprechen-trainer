@@ -4,6 +4,8 @@ Practise the speaking part of the Austrian ÖIF A2 German exam with an AI examin
 
 Made by Shiva Alemzadeh.
 
+**[Open the app](https://claude.ai/artifact/6rdgr6GB1CqtTX3jVX4DFf)** (you need a Claude account to talk to the examiner)
+
 ![Home page](images/home.jpg)
 
 ## What it does
