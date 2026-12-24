@@ -193,6 +193,8 @@ const TN={
 fa:['شکل فعل','جای فعل','زمان فعل','آرتیکل و جنسیت','حالت (Kasus)','حرف اضافه','جمع','ضمیر','انتخاب کلمه','کلمهٔ جاافتاده'],
 ar:['صيغة الفعل','موقع الفعل','زمن الفعل','الأداة والجنس','الحالة الإعرابية (Kasus)','حرف الجر','الجمع','الضمير','اختيار الكلمة','كلمة ناقصة']};
 const UI={
+"Nothing was heard. Press Speak and try again.":["چیزی شنیده نشد. «حرف بزن» را بزن و دوباره امتحان کن.", "لم يُسمع شيء. اضغط «تحدّث» وحاول مرة أخرى."],
+"Here the microphone uses the speech recognition of your browser. Chrome may send your voice to Google to turn it into text.":["اینجا میکروفون از تشخیص گفتار مرورگرت استفاده می‌کند. Chrome ممکن است صدایت را برای تبدیل به متن به Google بفرستد.", "يستخدم الميكروفون هنا التعرّف على الكلام في متصفحك. قد يرسل Chrome صوتك إلى Google لتحويله إلى نص."],
 "About":["درباره", "حول التطبيق"],
 "Made by Shiva Alemzadeh.":["سازنده: Shiva Alemzadeh", "إعداد: Shiva Alemzadeh"],
 "Want to speak? Tap the box, then the microphone on your keyboard. Set the keyboard to German.":["می‌خواهی حرف بزنی؟ روی کادر بزن، بعد میکروفون کیبورد را بزن. زبان کیبورد را آلمانی بگذار.", "تريد التحدث؟ اضغط على المربع ثم على ميكروفون لوحة المفاتيح. اجعل لغة لوحة المفاتيح الألمانية."],
@@ -402,7 +404,7 @@ const layout=()=>{ // the text box appears once there are words to check, or whe
 };
 $('type').onclick=()=>{const t=$('ans').value.trim();if(micOn)dict.stop().catch(()=>{});$('ans').value=base=partial='';if(!t)typing=!typing;$('ans').blur();layout();size();if(typing)$('ans').focus()};
 new ResizeObserver(()=>document.documentElement.style.setProperty('--ch',$('comp').offsetHeight+'px')).observe($('comp'));
-const micErr={not_granted:'Microphone access is off for this page. You can still type.',dismissed:'Press Speak again and allow the microphone.',unavailable:'German dictation is not available here. You can still type.',rate_limited:'The microphone is busy. Try again in a moment.',upstream_error:'The microphone stopped. Try again.'};
+const micErr={not_granted:'Microphone access is off for this page. You can still type.',dismissed:'Press Speak again and allow the microphone.',silent:'Nothing was heard. Press Speak and try again.',unavailable:'German dictation is not available here. You can still type.',rate_limited:'The microphone is busy. Try again in a moment.',upstream_error:'The microphone stopped. Try again.'};
 $('mic').onclick=()=>{
   if(micOn){dict.stop().catch(()=>{});return}
   hush();base=$('ans').value.trim();msg('Starting the microphone…');
@@ -561,7 +563,7 @@ home:()=>`<section class="hero home"><div class="w"><div class="go"><h1>${L('Pra
 <section class="w pad"><h2>${L('Practise one part')}</h2><div class="seg">${PARTS.map(([k,n])=>`<button data-a="part" data-x="${k}" aria-pressed="${S.start===k}">${L(n)}</button>`).join('')}</div>
 ${S.start==='s1'?`<div class="chips" style="margin-bottom:10px">${wordCard(cardNo)}</div><p class="sm" style="margin-bottom:14px">${L(cardNo?'A practice card in the style of the exam.':'This card has the same words as the ÖIF model test.')}</p><div class="row">${btn('s1',L('Start talking'),'','main')}${btn('card',L('Another card'))}</div>`:`<p style="margin-bottom:12px">${L('Pick a picture to begin.')}</p><div class="pics">${SC.map(s=>`<button class="pic" data-a="pic" data-x="${s.id}">${pic(s)}<span>${s.n}<br><span class="sm" style="padding:0;font-weight:400">${L(s.c)}</span></span></button>`).join('')}</div>`}</section>
 ${exams.length?`<section class="w pad"><h2>${L('Your mock exams')}</h2><div style="max-width:640px;margin-top:12px">${scoreBars(exams.slice(0,6))}<p class="sm">${L('Estimated scores. The pass mark is 15 of 30.')}</p></div></section>`:''}
-<section class="w" style="padding-bottom:40px"><details><summary>${L('How the exam works')}</summary><p style="margin:8px 0;max-width:70ch">${L('First you introduce yourself with a word card and ask the examiner questions too. Then you choose one of three pictures, describe it and play the situation, with at least two questions. Last, you talk about your own life on the same topic. In the mock exam, press Correct me next to an answer if you want help right away. At the end you get a score and a correction of every answer.')}</p></details><p class="sm" style="max-width:80ch">${L('Based on the ÖIF model test and exam procedure: 30 points, 15 to pass, about 10 minutes and at most 20. The pictures and word cards here are practice material, not real exam questions. Your spoken words are judged as text, so pronunciation is not scored.')}</p><h3 style="margin-top:22px">${L('About')}</h3><p style="margin-top:4px">${L('Made by Shiva Alemzadeh.')}</p><a class="off" href="${PDF}" target="_blank" rel="noopener">${L('See the official sample cards (PDF, pages 28 and 29)')}</a></section>`,
+<section class="w" style="padding-bottom:40px"><details><summary>${L('How the exam works')}</summary><p style="margin:8px 0;max-width:70ch">${L('First you introduce yourself with a word card and ask the examiner questions too. Then you choose one of three pictures, describe it and play the situation, with at least two questions. Last, you talk about your own life on the same topic. In the mock exam, press Correct me next to an answer if you want help right away. At the end you get a score and a correction of every answer.')}</p></details><p class="sm" style="max-width:80ch">${L('Based on the ÖIF model test and exam procedure: 30 points, 15 to pass, about 10 minutes and at most 20. The pictures and word cards here are practice material, not real exam questions. Your spoken words are judged as text, so pronunciation is not scored.')}</p><h3 style="margin-top:22px">${L('About')}</h3><p style="margin-top:4px">${L('Made by Shiva Alemzadeh.')}</p>${dict?.browser?`<p class="sm" style="margin-top:4px;max-width:80ch">${L('Here the microphone uses the speech recognition of your browser. Chrome may send your voice to Google to turn it into text.')}</p>`:''}<a class="off" href="${PDF}" target="_blank" rel="noopener">${L('See the official sample cards (PDF, pages 28 and 29)')}</a></section>`,
 ses(){
   const s=scene(),st=S.stage,ex=S.mode==='exam',i=ORD.indexOf(st);
   const bar=(ex?steps(st):'')+`<div class="head"><h2>${L(ST[st].n)}</h2>${top(ex)}${st==='pick'?'':btn('next',i===3?L('Finish'):L('Next part'))}${btn('end',ex?L('End exam'):L('Stop'),'','txt')}</div>`;
@@ -629,7 +631,23 @@ C?.hot?.ready?C.hot.ready(start):start(C?.hot?.data);
 const use=n=>C?.use?C.use(n).catch(()=>null):Promise.resolve(null);
 use('sample').then(s=>{sample=s});
 use('tts').then(t=>{tts=t;t?.onState(({state})=>talk(state==='speaking'))});
-use('dictation').then(d=>{dict=d;micKnown=true;layout();if(!d)return;
+// Viewers outside the owner's organization get no Claude dictation: use the browser's speech recognition, with the same methods.
+const browserMic=()=>{
+  const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R||!C?.use)return null;
+  const code={'not-allowed':'not_granted','service-not-allowed':'not_granted','audio-capture':'unavailable','language-not-supported':'unavailable','no-speech':'silent',aborted:'stopped'};
+  let r,onP,onF,onS,ends=[];
+  return {browser:true,onPartial:f=>{onP=f},onFinal:f=>{onF=f},onState:f=>{onS=f},
+    start:()=>new Promise((ok,no)=>{
+      let why='stopped';r=new R();r.lang='de-DE';r.interimResults=true;r.continuous=!/Android/.test(navigator.userAgent); // Android repeats words in continuous mode
+      r.onstart=()=>{onS({state:'listening'});ok()};
+      r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)onF({text:e.results[i][0].transcript});
+        onP({text:[...e.results].filter(x=>!x.isFinal).map(x=>x[0].transcript).join('')})};
+      r.onerror=e=>{why=code[e.error]||'upstream_error'};
+      r.onend=()=>{if(why==='not_granted'||why==='unavailable')$('mic').dataset.off='1';onS({state:'idle',reason:why});no({code:why});ends.splice(0).forEach(f=>f())};
+      r.start()}),
+    stop:()=>new Promise(f=>{ends.push(f);r.stop()})};
+};
+use('dictation').then(d=>{d??=browserMic();dict=d;micKnown=true;layout();if(!d)return;
   d.onPartial(({text})=>{partial=text;field()});
   d.onFinal(({text})=>{base=(base+(base&&!/^\s/.test(text)?' ':'')+text).trim();partial='';field()});
   d.onState(({state,reason})=>{micOn=state!=='idle';micUi();if(!micOn){partial='';msg(micErr[reason]||'')}});

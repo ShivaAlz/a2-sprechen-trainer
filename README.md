@@ -29,5 +29,5 @@ If you open the file on your own computer, you can look around, but the examiner
 
 - This is a personal project and is not connected to the ÖIF.
 - The exam format follows the [ÖIF model test](https://sprachportal.at/fileadmin/user_upload/meinsprachportal-at/Materialen_zur_Pruefungsvorbereitung/A2/OEIF-TEST_neu_Modelltest.pdf). The pictures are original drawings.
-- With the shared link, the app's own microphone button is not available. You can type, or speak with your device's dictation (Windows + H, or the microphone on a phone keyboard).
+- With the shared link, the microphone uses your browser's speech recognition. Chrome may send your voice to Google to turn it into text. Where the browser has none, you can type or use your device's dictation (Windows + H, or the microphone on a phone keyboard).
 - The score is an estimate. Pronunciation is not scored.
